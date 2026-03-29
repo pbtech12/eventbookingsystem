@@ -1,0 +1,62 @@
+openapi: 3.0.0
+info:
+  title: Mini Event Management System API
+  version: 1.0.0
+  description: API for browsing events and booking tickets.
+paths:
+  /events:
+    get:
+      summary: List all upcoming events
+      responses:
+        '200':
+          description: A list of events
+    post:
+      summary: Create a new event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+                date: { type: string, format: date-time }
+                capacity: { type: integer }
+      responses:
+        '201':
+          description: Event created
+  /bookings:
+    post:
+      summary: Book a ticket for a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id: { type: integer }
+                event_id: { type: integer }
+      responses:
+        '201':
+          description: Booking successful, returns unique code
+        '400':
+          description: No tickets available or invalid input
+  /events/{id}/attendance:
+    post:
+      summary: Check attendance using booking code
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code: { type: string }
+      responses:
+        '200':
+          description: Returns number of tickets booked
